@@ -76,7 +76,6 @@ stages:
                     waitForExecution: true
                     releaseName: 'ingress-nginx'
                     arguments: |
-                      --repo https://kubernetes.github.io/ingress-nginx
                             --set controller.replicaCount=1
                             --set controller.nodeSelector."kubernetes\.io/os"=linux
                             --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-load-balancer-health-probe-request-path"=/healthz
