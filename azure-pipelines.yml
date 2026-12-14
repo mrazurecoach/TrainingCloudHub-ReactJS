@@ -19,18 +19,19 @@ resources:
 stages:
   - stage: 
     displayName: imagebuildstage
+
     jobs:
       - job: 
         displayName: imagebuildjob
 
         steps:
            - task: Docker@2
+             displayName: imagebuildtask
              inputs:
                containerRegistry: 'ado-2-az-acr-coonection'
                repository: '$(repository)'
                command: 'buildAndPush'
                Dockerfile: '$(dockerfilePath)'
                buildContext: '$(buildContext)'
-               tags : |
-                 $(tag
+               tags: '$(tag)'
 
