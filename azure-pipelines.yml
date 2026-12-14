@@ -6,14 +6,14 @@ pool:
   name: mylaptop
 
 variables:
-  DockerRegistryServiceConnection : 'ffa63d50-dbef-407f-9b51-f4907cb6e5af'
+  DockerRegistryServiceConnection : 'ado-2-az-acr-coonection'
   containerRegistry : 'autoregstry.azurecr.io'
   repository : 'nodeimage'
   dockerfilePath : '$(Build.SourcesDirectory)/Dockerfile'
   buildContext : '$(Build.SourcesDirectory)'
   tag : '$(Build.BuildId)'
 
-  azureServiceConnection: 'azure-aks-connection'
+  azureServiceConnection: 'ado-2-az-arm-coonection'
   resourceGroup: 'FRESH-AUTOMATION-RGP'
   aksCluster: 'auto-aks'
   namespace: 'nodejs-ns'
@@ -55,14 +55,7 @@ stages:
                   inputs:
                     helmVersionToInstall: '3.17.3'
 
-                - task: PowerShell@2
-                  inputs:
-                    targetType: 'inline'
-                    script: |
-                      helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-                      helm repo update
-                      helm repo list
-                      helm search repo ingress-nginx/ingress-nginx
+
 
 
                 - task: HelmDeploy@1
@@ -80,7 +73,7 @@ stages:
                     releaseName: 'ingress-nginx'
                     install: true
                     waitForExecution: true
-                    arguments: --repo https://kubernetes.github.io/ingress-nginx
+                    arguments: '--repo https://kubernetes.github.io/ingress-nginx --create-namespace'
                     overrideValues: |
                             controller.replicaCount=1
                             controller.nodeSelector."kubernetes\.io/os"=linux
@@ -96,7 +89,7 @@ stages:
                     kubernetesCluster: 'auto-aks'
                     namespace: 'nodejs-ns'
                     manifests: |
-                     '$(Build.SourcesDirectory)/deployment.yaml'
-                      $(Build.SourcesDirectory)/ingress.yaml'
-                    containers: 'autoregstry.azurecr.io/nodeimage:$(Build.BuildId)'
+                      $(Build.SourcesDirectory)/deployment.yaml
+                      $(Build.SourcesDirectory)/ingress.yaml
+                    containers: autoregstry.azurecr.io/nodeimage:$(Build.BuildId)
 
