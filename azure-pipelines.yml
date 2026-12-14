@@ -15,7 +15,7 @@ variables:
 
 stages:
   - stage: imagebuildstage
-    displayName: imagebuildstage
+    displayName: iImage Build Stage
 
     jobs:
       - job: 
@@ -32,8 +32,8 @@ stages:
                buildContext: '$(buildContext)'
                tags: '$(tag)'
 
-  - stage: 
-    displayName: deploystage
+  - stage: deploystage
+    displayName: deploy stage
     dependsOn: imagebuildstage
 
     jobs:
