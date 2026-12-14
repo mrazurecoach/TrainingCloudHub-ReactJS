@@ -1,0 +1,35 @@
+
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dockerRegistryServiceConnection: 'acr-service-connection'
+  containerRegistry: 'gsklbareg.azurecr.io..io'
+  imageRepository: 'trainingcloudhub'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.SourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+  - stage: DockerBuild
+    displayName: 'Docker Build Stage'
+
+    jobs:
+      - job: DockerBuildJob
+        displayName: 'Docker Build and Push Job'
+
+        steps:
+          - task: Docker@2
+            displayName: 'Build and Push Docker Image'
+            inputs:
+              command: buildAndPush
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              buildContext: $(buildContext)
+              tags: |
+                $(tag)
+z
