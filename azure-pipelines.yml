@@ -13,9 +13,6 @@ variables:
   buildContext : '$(Build.SourcesDirectory)'
   tag : '$(Build.BuildId)'
 
-resources:
- - repo: self
-
 stages:
   - stage: 
     displayName: imagebuildstage
