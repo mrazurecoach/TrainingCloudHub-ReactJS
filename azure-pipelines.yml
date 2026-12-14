@@ -55,11 +55,6 @@ stages:
                   inputs:
                     helmVersionToInstall: '3.17.3'
 
-                - task: CmdLine@2
-                  inputs:
-                    script: |
-                      helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-                      helm repo update
 
                 - task: HelmDeploy@0
                   displayName: Install NGINX Ingress Controller
@@ -71,7 +66,7 @@ stages:
                     namespace: 'ingress-nginx'
                     command: 'upgrade'
                     chartType: 'Name'
-                    chartName: 'ingress-nginx/ingress-nginx'
+                    chartName: 'https://kubernetes.github.io/ingress-nginx/ingress-nginx-4.15.1.tgz'
                     install: true
                     waitForExecution: true
                     releaseName: 'ingress-nginx'
