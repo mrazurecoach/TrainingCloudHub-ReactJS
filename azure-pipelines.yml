@@ -66,12 +66,12 @@ stages:
                     namespace: 'ingress-nginx'
                     command: 'upgrade'
                     chartType: 'Name'
-                    chartName: 'https://kubernetes.github.io/ingress-nginx/ingress-nginx-4.15.1.tgz'
+                    chartName: 'ingress-nginx/ingress-nginx'
                     releaseName: 'ingress-nginx'
                     install: true
                     waitForExecution: true
-                    arguments: |
-                            
+                    arguments: --repo https://kubernetes.github.io/ingress-nginx
+                    overrideValues: |
                             --set controller.replicaCount=1
                             --set controller.nodeSelector."kubernetes\.io/os"=linux
                             --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-load-balancer-health-probe-request-path"=/healthz
