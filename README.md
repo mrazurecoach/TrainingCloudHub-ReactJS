@@ -35,3 +35,4 @@ Open http://localhost:8080.
 
 ## Important
 This is a frontend starter project. Student records are held in browser memory and reset when the page reloads. The trainers, batches, attendance and payments screens are starter placeholders. Connect a backend/API and database before using it for real student or payment data.
+"# TrainingCloudHub-ReactJS" 
