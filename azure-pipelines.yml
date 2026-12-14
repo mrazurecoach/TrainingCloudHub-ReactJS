@@ -6,30 +6,31 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  dockerRegistryServiceConnection: 'acr-service-connection'
-  containerRegistry: 'gsklbareg.azurecr.io..io'
-  imageRepository: 'trainingcloudhub'
-  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
-  buildContext: '$(Build.SourcesDirectory)'
-  tag: '$(Build.BuildId)'
+  DockerRegistryServiceConnection : 'ffa63d50-dbef-407f-9b51-f4907cb6e5af'
+  containerRegistry : 'autoregstry.azurecr.io'
+  repository : 'nodeimage'
+  dockerfilePath : '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext : '$(Build.SourcesDirectory)'
+  tag : '$(Build.BuildId)'
+
+resources:
+ - repo: self
 
 stages:
-  - stage: DockerBuild
-    displayName: 'Docker Build Stage'
-
+  - stage: 
+    displayName: imagebuildstage
     jobs:
-      - job: DockerBuildJob
-        displayName: 'Docker Build and Push Job'
+      - job: 
+        displayName: imagebuildjob
 
         steps:
-          - task: Docker@2
-            displayName: 'Build and Push Docker Image'
-            inputs:
-              command: buildAndPush
-              containerRegistry: $(dockerRegistryServiceConnection)
-              repository: $(imageRepository)
-              dockerfile: $(dockerfilePath)
-              buildContext: $(buildContext)
-              tags: |
-                $(tag)
-z
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'ado-2-az-acr-coonection'
+               repository: '$(repository)'
+               command: 'buildAndPush'
+               Dockerfile: '$(dockerfilePath)'
+               buildContext: '$(buildContext)'
+               tags : |
+                 $(tag
+
