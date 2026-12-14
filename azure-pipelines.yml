@@ -55,6 +55,15 @@ stages:
                   inputs:
                     helmVersionToInstall: '3.17.3'
 
+                - task: PowerShell@2
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+                      helm repo update
+                      helm repo list
+                      helm search repo ingress-nginx/ingress-nginx
+
 
                 - task: HelmDeploy@1
                   displayName: Install NGINX Ingress Controller
