@@ -53,7 +53,7 @@ stages:
                 - task: HelmInstaller@1
                   displayName: 'Install Helm'
                   inputs:
-                    helmVersionToInstall: 'latest'
+                    helmVersionToInstall: '3.17.3'
 
                 - task: HelmDeploy@0
                   displayName: Install NGINX Ingress Controller
