@@ -51,7 +51,7 @@ stages:
            deploy:
              steps:
                 - task: HelmInstaller@1
-                  displayName: 'Install Helm'
+                  displayName: Install Helm 3
                   inputs:
                     helmVersionToInstall: '3.17.3'
 
