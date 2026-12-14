@@ -14,7 +14,7 @@ variables:
   tag : '$(Build.BuildId)'
 
 stages:
-  - stage: 
+  - stage: imagebuildstage
     displayName: imagebuildstage
 
     jobs:
@@ -32,3 +32,26 @@ stages:
                buildContext: '$(buildContext)'
                tags: '$(tag)'
 
+  - stage: 
+    displayName: deploystage
+    dependsOn: imagebuildstage
+
+    jobs:
+      - deployment:  deploytoaks
+        displayName: deployjob
+        environment: 'auto-aks'
+
+        strategy:
+         runOnce:
+           deploy:
+             steps:
+                - task: KubernetesManifest@1
+                  inputs:
+                    action: 'deploy'
+                    connectionType: 'azureResourceManager'
+                    azureSubscriptionConnection: 'ado-2-az-arm-coonection'
+                    azureResourceGroup: 'FRESH-AUTOMATION-RGP'
+                    kubernetesCluster: 'auto-aks'
+                    namespace: 'nodejs-ns'
+                    manifests: '$(Build.SourcesDirectory)/deployment.yaml'
+                    containers: 'autoregstry.azurecr.io/nodeimage:$(Build.BuildId)'
