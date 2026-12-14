@@ -67,18 +67,14 @@ stages:
                 inputs:
                   helmVersionToInstall: '3.17.3'
 
-              # Connect to AKS
-              - task: AzureCLI@2
-                displayName: Connect to AKS
+              - task: AzureCLI@3
                 inputs:
-                  azureSubscription: '$(azureServiceConnection)'
-                  scriptType: 'bash'
+                  connectionType: 'azureRM'
+                  azureSubscription: 'ado-2-az-arm-coonection'
+                  scriptType: 'ps'
                   scriptLocation: 'inlineScript'
-                  inlineScript: |
-                    az aks get-credentials \
-                      --resource-group $(resourceGroup) \
-                      --name $(aksCluster) \
-                      --overwrite-existing
+                  inlineScript: 'az aks get-credentials --resource-group "$(resourceGroup)" --name "$(aksCluster)" --overwrite-existing'
+
 
               # Add NGINX Helm Repository
               - script: |
