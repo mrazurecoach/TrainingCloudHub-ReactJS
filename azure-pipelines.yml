@@ -13,6 +13,11 @@ variables:
   buildContext : '$(Build.SourcesDirectory)'
   tag : '$(Build.BuildId)'
 
+  azureServiceConnection: 'azure-aks-connection'
+  resourceGroup: 'FRESH-AUTOMATION-RGP'
+  aksCluster: 'auto-aks'
+  namespace: 'nodejs-ns'
+
 stages:
   - stage: imagebuildstage
     displayName: iImage Build Stage
@@ -45,7 +50,34 @@ stages:
          runOnce:
            deploy:
              steps:
+                - task: HelmInstaller@1
+                  displayName: 'Install Helm'
+                  inputs:
+                    helmVersionToInstall: 'latest'
+
+                - task: HelmDeploy@0
+                  displayName: Install NGINX Ingress Controller
+                  inputs:
+                    connectionType: 'Azure Resource Manager'
+                    azureSubscription: 'ado-2-az-arm-coonection'
+                    azureResourceGroup: 'FRESH-AUTOMATION-RGP'
+                    kubernetesCluster: 'auto-aks'
+                    namespace: 'nodejs-ns'
+                    command: 'upgrade'
+                    chartType: 'Name'
+                    chartName: 'ingress-nginx/ingress-nginx'
+                    install: true
+                    waitForExecution: true
+                    releaseName: 'ingress-nginx'
+                    arguments: |
+                      --repo https://kubernetes.github.io/ingress-nginx
+                            --create-namespace
+                            --set controller.replicaCount=1
+                            --set controller.nodeSelector."kubernetes\.io/os"=linux
+                            --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-load-balancer-health-probe-request-path"=/healthz
+                
                 - task: KubernetesManifest@1
+                  displayName: Deploy Application and Ingress
                   inputs:
                     action: 'deploy'
                     connectionType: 'azureResourceManager'
@@ -53,5 +85,8 @@ stages:
                     azureResourceGroup: 'FRESH-AUTOMATION-RGP'
                     kubernetesCluster: 'auto-aks'
                     namespace: 'nodejs-ns'
-                    manifests: '$(Build.SourcesDirectory)/deployment.yaml'
+                    manifests: |
+                     '$(Build.SourcesDirectory)/deployment.yaml'
+                      $(Build.SourcesDirectory)/ingress.yaml'
                     containers: 'autoregstry.azurecr.io/nodeimage:$(Build.BuildId)'
+
